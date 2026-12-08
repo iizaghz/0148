@@ -44,5 +44,13 @@ object PenyediaViewModel {
                     .container.repositoryDataTernak
             )
         }
+
+        initializer {
+            EditViewModel(
+                createSavedStateHandle(),
+                aplikasiDataTernak()
+                    .container.repositoryDataTernak
+            )
+        }
     }
 }
