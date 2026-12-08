@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.ternakku.AplikasiTernak
+import androidx.lifecycle.createSavedStateHandle
 
 fun CreationExtras.aplikasiDataTernak(): AplikasiTernak =
     this[
@@ -31,6 +32,14 @@ object PenyediaViewModel {
 
         initializer {
             EntryViewModel(
+                aplikasiDataTernak()
+                    .container.repositoryDataTernak
+            )
+        }
+
+        initializer {
+            DetailViewModel(
+                createSavedStateHandle(),
                 aplikasiDataTernak()
                     .container.repositoryDataTernak
             )
